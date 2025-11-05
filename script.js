@@ -1,21 +1,23 @@
-// Product Data - Add your products here manually with product types
+// Product Data - Add your products here manually with product types and colors
 const products = {
     lenovo: [
         {
             id: 1,
-            name: "Lenovo ThinkPad X1",
-            price: "₱75,000",
-            image: "asus/asusimage1.png",
-            description: "Premium business laptop with high performance.<br>sdsdsdsd, sadsdssd",
-            type: "laptops"
+            name: "ThinkPad X1 Carbon G12 ",
+            price: "₱126,146.83 ",
+            image: "lenovo/ThinkPad X1 Carbon G12.png",
+            description: "Intel® Core™ Ultra 7 155H Processor (E-cores up to 3.80 GHz P-cores up to 4.80 GHz) <br>Windows 11 Pro 64 <br>Integrated Intel® Arc™ Graphics <br>32 GB LPDDR5X-7500MT/s (Soldered) <br>1 TB SSD M.2 2280 PCIe Gen4 Performance TLC Opal",
+            type: "laptops",
+            color: "Black"
         },
         {
             id: 2,
-            name: "Lenovo Legion Phone",
-            price: "₱45,000",
-            image: "asus/asusimage1.png",
-            description: "Gaming smartphone with powerful specs.",
-            type: "smartphones"
+            name: "ThinkPad T14s G5",
+            price: "90,641.99",
+            image: "lenovo/ThinkPad T14s G5.png",
+            description: "Intel® Core™ Ultra 7 155U Processor (E-cores up to 3.80 GHz P-cores up to 4.80 GHz) <br>Windows 11 Pro 64 <br>Integrated Intel® Graphics <br>16 GB LPDDR5X-7500MHz (Soldered) <br>512 GB SSD M.2 2280 PCIe",
+            type: "laptops",
+            color: "Thunder Black"
         }
     ],
     hp: [
@@ -25,7 +27,8 @@ const products = {
             price: "₱55,000",
             image: "asus/asusimage1.png",
             description: "Versatile laptop for everyday use.",
-            type: "laptops"
+            type: "laptops",
+            color: "Silver"
         },
         {
             id: 4,
@@ -33,7 +36,8 @@ const products = {
             price: "₱95,000",
             image: "asus/asusimage1.png",
             description: "Ultra-lightweight business laptop.",
-            type: "laptops"
+            type: "laptops",
+            color: "Dragonfly Blue"
         }
     ],
     asus: [
@@ -43,7 +47,8 @@ const products = {
             price: "₱50,000",
             image: "asus/asusimage1.png",
             description: "Ultimate gaming smartphone.",
-            type: "smartphones"
+            type: "smartphones",
+            color: "Phantom Black"
         },
         {
             id: 6,
@@ -51,7 +56,8 @@ const products = {
             price: "₱65,000",
             image: "asus/asusimage1.png",
             description: "Sleek and powerful ultrabook.",
-            type: "laptops"
+            type: "laptops",
+            color: "Pine Grey"
         },
         {
             id: 7,
@@ -59,7 +65,8 @@ const products = {
             price: "₱8,500",
             image: "asus/asusimage1.png",
             description: "Immersive gaming audio experience.",
-            type: "audio"
+            type: "audio",
+            color: "Black"
         }
     ],
     acer: [
@@ -69,7 +76,8 @@ const products = {
             price: "₱50,000",
             image: "asus/asusimage1.png",
             description: "Ultimate gaming smartphone.",
-            type: "smartphones"
+            type: "smartphones",
+            color: "Silver"
         },
         {
             id: 6,
@@ -77,7 +85,8 @@ const products = {
             price: "₱65,000",
             image: "asus/asusimage1.png",
             description: "Sleek and powerful ultrabook.",
-            type: "laptops"
+            type: "laptops",
+            color: "Gold"
         },
         {
             id: 7,
@@ -85,7 +94,66 @@ const products = {
             price: "₱8,500",
             image: "asus/asusimage1.png",
             description: "Immersive gaming audio experience.",
-            type: "audio"
+            type: "audio",
+            color: "Red"
+        }
+    ],
+    epson: [
+        {
+            id: 5,
+            name: "Epson Printer",
+            price: "₱50,000",
+            image: "asus/asusimage1.png",
+            description: "Epson Printer",
+            type: "printer",
+            color: "White"
+        },
+        {
+            id: 6,
+            name: "Epson Printer",
+            price: "₱65,000",
+            image: "asus/asusimage1.png",
+            description: "Sleek and powerful ultrabook.",
+            type: "printer",
+            color: "Black"
+        },
+        {
+            id: 7,
+            name: "Epson Printer",
+            price: "₱8,500",
+            image: "asus/asusimage1.png",
+            description: "Epson Printer",
+            type: "printer",
+            color: "Grey"
+        }
+    ],
+    jbl: [
+        {
+            id: 5,
+            name: "JBL Speaker",
+            price: "₱50,000",
+            image: "asus/asusimage1.png",
+            description: "JBL Speaker",
+            type: "printer",
+            color: "Blue"
+        },
+        {
+            id: 6,
+            name: "JBL Speaker",
+            price: "₱65,000",
+            image: "asus/asusimage1.png",
+            description: "JBL Speaker",
+            type: "printer",
+            color: "Red"
+        },
+        {
+            id: 7,
+            name: "JBL Speaker",
+            price: "₱8,500",
+            image: "asus/asusimage1.png",
+            description: "JBL Speaker",
+            type: "printer",
+            color: "Black"
         }
     ]
 };
@@ -223,6 +291,7 @@ function displayProducts(brand) {
             <img src="${product.image}" alt="${product.name}" class="product-image">
             <h3 class="product-name">${product.name}</h3>
             <p class="product-price">${product.price}</p>
+            ${product.color ? `<p class="product-color">Color: ${product.color}</p>` : ''}
             <button class="view-details" onclick="showProductDetails(${product.id}, '${brand}')">View Details</button>
         </div>
     `).join('');
@@ -240,6 +309,7 @@ function showProductDetails(productId, brand) {
         <img src="${product.image}" alt="${product.name}" class="modal-image">
         <h2>${product.name}</h2>
         <p class="modal-price">${product.price}</p>
+        ${product.color ? `<p class="modal-color"><strong>Color:</strong> ${product.color}</p>` : ''}
         <p class="modal-description">${product.description || 'No description available.'}</p>
         ${product.type ? `<p class="modal-category"><strong>Category:</strong> ${product.type.charAt(0).toUpperCase() + product.type.slice(1)}</p>` : ''}
     `;
@@ -286,7 +356,8 @@ function displayProductsByType(type) {
         'wearables': 'wearables',
         'gaming': 'gaming',
         'cameras': 'cameras',
-        'accessories': 'accessories'
+        'accessories': 'accessories',
+        'printers': 'printers'
     };
     
     const productType = typeMap[type];
@@ -317,6 +388,7 @@ function displayProductsByType(type) {
                         <img src="${product.image}" alt="${product.name}" class="product-image">
                         <h3 class="product-name">${product.name}</h3>
                         <p class="product-price">${product.price}</p>
+                        ${product.color ? `<p class="product-color">Color: ${product.color}</p>` : ''}
                         <button class="view-details" onclick="showProductDetails(${product.id}, '${product.brand}')">View Details</button>
                     </div>
                 `).join('') : '<p class="no-products">No products found in this category yet. Check back soon!</p>'}
